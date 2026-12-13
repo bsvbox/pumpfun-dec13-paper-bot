@@ -113,6 +113,7 @@ def on_batch(state, batch):
                 "max_slippage_bps": SELL_SLIPPAGE_BPS,
             })
             free -= tx
+            opened.pop(mint, None)
 
     # Entries: strongest jumps first.
     behind_pace = entries * PACE_SLOTS < PACE_ENTRIES * (slot - start_slot)
